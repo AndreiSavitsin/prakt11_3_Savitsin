@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v5.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v5.0": {
+      "prakt11_3_Savitsin/1.0.0": {
+        "runtime": {
+          "prakt11_3_Savitsin.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "prakt11_3_Savitsin/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

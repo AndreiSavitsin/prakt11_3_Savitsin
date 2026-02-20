@@ -21,23 +21,30 @@ namespace prakt11_3_Savitsin
         {
             try
             {
-                robot[] robots = new robot[3];
+                Robot[] robots = new Robot[3];
                 for (int i = 0; i < 3; i++)
                 {
-                    robots[i] = new robot();
+                    robots[i] = new Robot();
                 }
-                robots[0].kollife = Convert.ToInt32(textBox1.Text);
-                robots[1].kollife = Convert.ToInt32(textBox2.Text);
-                robots[2].kollife = Convert.ToInt32(textBox3.Text);
-                int startLife = robots[0].kollife;
-                label1.Text = "Количество жизней робота1 в начале игры: " + robots[0].kollife;
-                label3.Text = "Количество жизней робота2 в начале игры: " + robots[1].kollife;
-                label5.Text = "Количество жизней робота3 в начале игры: " + robots[2].kollife;
-                robots[0].min(startLife);
-                robots[0].kol(startLife, new robot[] { robots[1], robots[2] });
-                label2.Text = "Количество жизней робота1 в конце игры: " + robots[0].getlife();
-                label4.Text = "Количество жизней робота2 в конце игры: " + robots[1].getlife();
-                label6.Text = "Количество жизней робота3 в конце игры: " + robots[2].getlife();
+                if (Convert.ToInt32(textBox1.Text) <= 0 || Convert.ToInt32(textBox2.Text) <= 0 || Convert.ToInt32(textBox3.Text) <= 0)
+                {
+                    MessageBox.Show("Здоровье не может быть отрицательным");
+                }
+                else
+                {
+                    robots[0].SetLife(Convert.ToInt32(textBox1.Text));
+                    robots[1].SetLife(Convert.ToInt32(textBox2.Text));
+                    robots[2].SetLife(Convert.ToInt32(textBox3.Text));
+                    int startLife = robots[0].GetLife();
+                    label1.Text = "Количество жизней робота1 в начале игры: " + robots[0].GetLife();
+                    label3.Text = "Количество жизней робота2 в начале игры: " + robots[1].GetLife();
+                    label5.Text = "Количество жизней робота3 в начале игры: " + robots[2].GetLife();
+                    robots[0].min(startLife);
+                    robots[0].kol(startLife, new Robot[] { robots[1], robots[2] });
+                    label2.Text = "Количество жизней робота1 в конце игры: " + robots[0].GetLife();
+                    label4.Text = "Количество жизней робота2 в конце игры: " + robots[1].GetLife();
+                    label6.Text = "Количество жизней робота3 в конце игры: " + robots[2].GetLife();
+                }
             }
             catch (Exception ex)
             {
